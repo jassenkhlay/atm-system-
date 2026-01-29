@@ -1,0 +1,102 @@
+accounts = {
+    "1": {"pin": "2702", "balance": 20000},
+    "2": {"pin": "0675", "balance": 3000000},
+    "3": {"pin": "7898", "balance": 10000}
+}
+
+# --------login system----------
+def login():
+    print("----welcome to mini atm-----")
+
+    
+    acc_no = input("Enter Account Number: ")
+    pin = input("Enter PIN: ")
+
+    if acc_no in accounts and accounts[acc_no]["pin"] == pin:
+            print("\n Login Successful\n")
+            return acc_no  
+    else:
+            print(" Incorrect Account Number or PIN. Try again.\n")
+
+    print("Too many failed attempts. Exiting program.")
+    exit()
+
+
+# check balance 
+def check_balance(acc_no):
+    balance = accounts[acc_no]["balance"]
+    print(f" Your current balance is: ${balance}")
+
+
+# deposit money 
+def deposit_money(acc_no):
+    try:
+        amount = float(input("Enter amount to deposit: $"))
+        if amount <= 0:
+            print(" Deposit amount must be positive.\n")
+        else:
+            accounts[acc_no]["balance"] += amount
+            print(f"Deposit successful! New balance: ${accounts[acc_no]['balance']}\n")
+    except ValueError:
+        print(" Please enter a valid number.\n")
+
+
+# withdraw money (ensure sufficient balance)
+def withdraw_money(acc_no):
+    try:
+        amount = float(input("Enter amount to withdraw: $"))
+        if amount <= 0:
+            print("Withdrawal amount must be positive.\n")
+        elif amount > accounts[acc_no]["balance"]:
+            print("Insufficient balance.\n")
+        else:
+            accounts[acc_no]["balance"] -= amount
+            print(f"✅ Withdrawal successful! Remaining balance: ${accounts[acc_no]['balance']}\n")
+    except ValueError:
+        print("Please enter amount in numbers only .\n")
+
+
+# change pin 
+def change_pin(acc_no):
+    old_pin = input("Enter your current PIN: ")
+    if old_pin != accounts[acc_no]["pin"]:
+        print("Incorrect current PIN.\n")
+        return
+
+    new_pin = input("Enter new 4-digit PIN: ")
+    if len(new_pin) != 4 or not new_pin.isdigit():
+        print("PIN must be exactly 4 digits.\n")
+        return
+
+
+# main menu 
+def main_menu(acc_no):
+    while True:
+        print("====== ATM Main Menu ======")
+        print("1. Check Balance")
+        print("2. Deposit Money")
+        print("3. Withdraw Money")
+        print("4. Change PIN")
+        print("5. Exit")
+
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            check_balance(acc_no)
+        elif choice == "2":
+            deposit_money(acc_no)
+        elif choice == "3":
+            withdraw_money(acc_no)
+        elif choice == "4":
+            change_pin(acc_no)
+        elif choice == "5":
+            print("\nThank you \n")
+            break
+        else:
+            print(" Invalid choice\n")
+
+
+
+if __name__ == "__main__":
+    user_account = login()
+    main_menu(user_account)
